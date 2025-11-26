@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Group Hub</title>
+<style>
+  /* Reset and base styles */
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #f0f4f8; color: #333; }
+  a { text-decoration: none; color: inherit; }
+  h1,h2,h3,h4 { margin-bottom: 0.5em; }
+
+  /* Header */
+  header {
+    background: linear-gradient(90deg, #25d366, #128c7e);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  header h1 { font-size: 2rem; animation: fadeInDown 1s ease; }
+
+  @keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-20px);}
+    100% { opacity: 1; transform: translateY(0);}
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  /* Group Cards */
+  .group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .group-card {
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+  }
+  .group-card:hover { transform: translateY(-5px); }
+  .group-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: #128c7e;}
+  .group-card p { font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .group-card a.join-btn {
+    display: inline-block;
+    background: #25d366;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+  .group-card a.join-btn:hover { background: #128c7e; }
+
+  /* Search */
+  .search-bar { margin-bottom: 1.5rem; display: flex; gap: 0.5rem; }
+  .search-bar input {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+  .search-bar button {
+    padding: 0.7rem 1rem;
+    border: none;
+    background: #25d366;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .search-bar button:hover { background: #128c7e; }
+
+  /* Form */
+  .link-form {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+  }
+  .link-form h2 { margin-bottom: 1rem; color: #128c7e;}
+  .link-form input, .link-form select, .link-form textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+  .link-form button {
+    background: #25d366;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .link-form button:hover { background: #128c7e; }
+
+  /* Sections */
+  .section-title { margin: 2rem 0 1rem; font-size: 1.5rem; color: #128c7e; }
+  .categories { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .category { background: #25d366; color: white; padding: 0.5rem 1rem; border-radius: 12px; cursor: pointer; transition: background 0.3s;}
+  .category:hover { background: #128c7e; }
+
+  /* Footer */
+  footer {
+    background: #128c7e;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+  }
+
+  /* Responsive */
+  @media(max-width: 600px){
+    .search-bar { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>WhatsApp Group Hub</h1>
+</header>
+
+<div class="container">
+
+  <!-- Search -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search for groups...">
+    <button onclick="searchGroups()">Search</button>
+  </div>
+
+  <!-- Categories -->
+  <div class="categories" id="categoryContainer"></div>
+
+  <!-- Trending / New Groups -->
+  <h2 class="section-title">Trending Groups</h2>
+  <div class="group-grid" id="trendingGroups"></div>
+
+  <h2 class="section-title">Newly Added Groups</h2>
+  <div class="group-grid" id="newGroups"></div>
+
+  <!-- Submit Group Form -->
+  <div class="link-form">
+    <h2>Submit Your Group Link</h2>
+    <input type="text" id="groupName" placeholder="Group Name" required>
+    <input type="url" id="groupLink" placeholder="WhatsApp Group Link" required>
+    <input type="text" id="groupAdmin" placeholder="Admin Contact (Optional)">
+    <select id="groupCategory">
+      <option value="">Select Category</option>
+      <option value="Technology">Technology</option>
+      <option value="Education">Education</option>
+      <option value="Entertainment">Entertainment</option>
+      <option value="Sports">Sports</option>
+      <option value="Business">Business</option>
+    </select>
+    <textarea id="groupDescription" rows="3" placeholder="Description (Optional)"></textarea>
+    <button onclick="addGroup()">Submit Group</button>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2025 WhatsApp LEO Group Hub. All rights reserved.
+  PRO RELEASE SOON
+</footer>
+
+<script>
+  // Initialize groups
+  let groups = JSON.parse(localStorage.getItem('whatsappGroups')) || [
+    { name: 'Tech Enthusiasts', link: 'https://chat.whatsapp.com/I4e5CWkzfd72e941VIRiRW?mode=wwt', category: 'Technology', description: 'Discuss latest tech', admin: 'TechAdmin', trending: true },
+    { name: 'Football Fans', link: 'https://chat.whatsapp.com/I4e5CWkzfd72e941VIRiRW?mode=wwt', category: 'Sports', description: 'All about football', admin: 'SportsAdmin', trending: true },
+    { name: 'Study Group', link: 'https://chat.whatsapp.com/I4e5CWkzfd72e941VIRiRW?mode=wwt', category: 'Education', description: 'Study together', admin: 'EduAdmin', trending: false },
+  ];
+
+  const trendingContainer = document.getElementById('trendingGroups');
+  const newContainer = document.getElementById('newGroups');
+  const categoryContainer = document.getElementById('categoryContainer');
+
+  function renderGroups() {
+    trendingContainer.innerHTML = '';
+    newContainer.innerHTML = '';
+    const categoriesSet = new Set();
+
+    groups.forEach(group => {
+      const card = document.createElement('div');
+      card.className = 'group-card';
+      card.innerHTML = `
+        <h3>${group.name}</h3>
+        <p>${group.description || ''}</p>
+        <p><strong>Category:</strong> ${group.category || 'None'}</p>
+        ${group.admin ? `<p><strong>Admin:</strong> ${group.admin}</p>` : ''}
+        <a href="${group.link}" target="_blank" class="join-btn">Join Group</a>
+      `;
+
+      if(group.trending) trendingContainer.appendChild(card);
+      newContainer.appendChild(card);
+      if(group.category) categoriesSet.add(group.category);
+    });
+
+    // Render categories
+    categoryContainer.innerHTML = '';
+    categoriesSet.forEach(cat => {
+      const catEl = document.createElement('div');
+      catEl.className = 'category';
+      catEl.innerText = cat;
+      catEl.onclick = () => filterByCategory(cat);
+      categoryContainer.appendChild(catEl);
+    });
+
+    localStorage.setItem('whatsappGroups', JSON.stringify(groups));
+  }
+
+  function addGroup() {
+    const name = document.getElementById('groupName').value.trim();
+    const link = document.getElementById('groupLink').value.trim();
+    const admin = document.getElementById('groupAdmin').value.trim();
+    const category = document.getElementById('groupCategory').value;
+    const description = document.getElementById('groupDescription').value.trim();
+
+    if(!name || !link) return alert('Group Name, Link and category are required.');
+
+    groups.unshift({ name, link, admin, category, description, trending: false });
+    document.getElementById('groupName').value = '';
+    document.getElementById('groupLink').value = '';
+    document.getElementById('groupAdmin(you)').value = '';
+    document.getElementById('groupCategory😝').value = '';
+    document.getElementById('groupDescription🥲').value = '';
+
+    renderGroups();
+    alert('Group added successfully!');
+  }
+
+  function searchGroups() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    if(!query) return renderGroups();
+    const filtered = groups.filter(g => 
+      g.name.toLowerCase().includes(query) || 
+      g.description.toLowerCase().includes(query) ||
+      (g.category && g.category.toLowerCase().includes(query))
+    );
+    renderFiltered(filtered);
+  }
+
+  function filterByCategory(cat) {
+    const filtered = groups.filter(g => g.category === cat);
+    renderFiltered(filtered);
+  }
+
+  function renderFiltered(filteredGroups) {
+    trendingContainer.innerHTML = '';
+    newContainer.innerHTML = '';
+    filteredGroups.forEach(group => {
+      const card = document.createElement('div');
+      card.className = 'group-card';
+      card.innerHTML = `
+        <h3>${group.name}</h3>
+        <p>${group.description || ''}</p>
+        <p><strong>Category:</strong> ${group.category || 'None'}</p2>
+        ${group.admin ? `<p><strong>Admin:</strong> ${group.admin}</p>` : ''}
+        <a href="${group.link}" target="_blank" class="join-btn">Join Group</a>
+      `;
+      newContainer.appendChild(card);
+    });
+  }
+
+  // Initial render
+  renderGroups();
+</script>
+
+</body>
+</html>
